@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Tailwind CSS Style -->
+    <style type="text/tailwindcss">
+      @theme {
+        --color-clifford: #da373d;
+        --font-theme-font: "Nunito", sans-serif;
+        --color-theme-purple: #92278f;
+        --breakpoint-xs: 300px;
+      }
+    </style>
+  </head>
+  <body class="font-theme-font">
+    <!-- ============== Header =========== -->
+    <header class="w-full border-b">
+      <nav
+        class="md:max-w-[95%] px-5 mx-auto w-full md:py-[1.2vw] sm:py-[2.2vw] xs:py-[3.2vw]"
+      >
+        <div
+          class="flex items-center md:gap-[1.2vw] sm:gap-[2.2vw] xs:gap-[3.2vw]"
+        >
+          <img
+            src="./Images/logo.png"
+            class="md:w-[3.5vw] sm:w-[5.5vw] xs:w-[7.5vw]"
+            alt=""
+          />
+          <p
+            class="font-bold text-theme-purple md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw]"
+          >
+            FAAB
+          </p>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Login Content -->
+    <main class="w-full h-screen px-5 md:my-[2vw] sm:my-[3vw] xs:my-[4vw]">
+      <div class="w-full h-full flex items-center justify-center">
+        <div class="md:w-[35vw] sm:w-[65vw] xs:w-full text-center">
+          <h1 class="md:text-[2vw] sm:text-[3vw] xs:text-[4.5vw] font-bold">
+            Welcome Back!
+          </h1>
+          <p
+            class="md:text-[1.2vw] sm:text-[2.2vw] xs:text-[3.7vw] md:py-[0.5vw] sm:py-[1.5vw] xs:py-[2vw]"
+          >
+            Login to stay in control of the <br />
+            election process
+          </p>
+          <form
+            method="post"
+            class="w-full border border-gray-300 text-start md:rounded-[1vw] sm:rounded-[2vw] xs:rounded-[3vw] md:py-[5vw] sm:py-[6vw] xs:py-[7vw] md:px-[2vw] sm:px-[3vw] xs:px-[4vw] md:my-[1.5vw] sm:my-[2.5vw] xs:my-[3.5vw]"
+          >
+            <div
+              class="w-full flex flex-col md:gap-[1.5vw] sm:gap-[2.5vw] xs:gap-[3.5vw]"
+            >
+              <div
+                class="w-full flex flex-col gap-1 md:text-[1.2vw] sm:text-[2.2vw] xs:text-[3.7vw]"
+              >
+                <label for="email" class="block">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  class="md:py-[0.6vw] sm:py-[1.6vw] xs:py-[2.6vw] border border-gray-400 outline-none transition-all duration-300 px-3 focus:ring-3 ring-blue-300 md:rounded-[0.5vw] sm:rounded-[1.5vw] xs:rounded-[2.5vw]"
+                  required
+                />
+              </div>
+              <div
+                class="w-full flex flex-col gap-1 md:text-[1.2vw] sm:text-[2.2vw] xs:text-[3.7vw]"
+              >
+                <label for="password" class="block">Password</label>
+                <div class="flex items-center w-full relative">
+                  <input
+                    type="password"
+                    id="password"
+                    class="md:py-[0.6vw] sm:py-[1.6vw] xs:py-[2.6vw] outline-none w-full px-3 border border-gray-400 md:rounded-[0.5vw] sm:rounded-[1.5vw] xs:rounded-[2.5vw] transition-all duration-300 focus:ring-3 ring-blue-300"
+                    required
+                  />
+                  <i
+                    onclick="togglePassword('#password', '#password-icon')"
+                    class="fa-solid fa-eye absolute right-3 md:text-[1.2vw] sm:text-[2.2vw] xs:text-[3.7vw]"
+                    id="password-icon"
+                    title="Show password"
+                  ></i>
+                </div>
+                <div class="w-full flex justify-end">
+                  <a
+                    href="#"
+                    class="md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw] underline hover:no-underline"
+                    >Forget Password?</a
+                  >
+                </div>
+              </div>
+              <div class="w-full">
+                <a
+                  href="./index.html"
+                  class="md:py-[0.6vw] flex items-center justify-center sm:py-[1.6vw] xs:py-[2.6vw] bg-theme-purple text-white md:text-[1.2vw] sm:text-[2.2vw] xs:text-[3.7vw] md:rounded-[0.5vw] sm:rounded-[1.5vw] xs:rounded-[2.5vw] w-full transition-all duration-300"
+                  >Sign in</a
+                >
+              </div>
+              <div>
+                <p
+                  class="md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw] text-center"
+                >
+                  Don't have an account?
+                  <a href="./Sign-up.html" class="text-theme-purple font-bold"
+                    >Sign up</a
+                  >
+                </p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+    <script src="./Static/JS/script.js"></script>
+  </body>
+</html>

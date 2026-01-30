@@ -1,0 +1,52 @@
+.active-link {
+  position: relative;
+  background-color: #92278f;
+  color: white;
+}
+
+.active-link::before {
+  content: url("../../Images/home/Rectangle\ 5319.svg");
+  object-fit: cover;
+  position: absolute;
+  left: -12%;
+  height: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .mob-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .mob-sidebar.active-sidebar {
+    transform: translateX(0%);
+  }
+}
+
+.firstLine-border-left {
+  border-left: solid 1px gray;
+  border-top: solid 1px gray;
+  border-top-left-radius: 10px;
+}
+
+.firstLine-border-right {
+  border-right: solid 1px gray;
+  border-top: solid 1px gray;
+  border-top-right-radius: 10px;
+}
+
+.active-action-bar {
+  display: flex;
+  flex-direction: column;
+}
+
+.active-sms-popup {
+  background-color: rgba(192, 192, 192, 0.342);
+  backdrop-filter: blur(1px);
+  pointer-events: auto !important;
+}
+.scroll-bar-none::-webkit-scrollbar {
+  display: none;
+}

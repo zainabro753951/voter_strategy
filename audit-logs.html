@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./Static/Css/style.css" />
+
+    <!-- Tailwind CSS Style -->
+    <style type="text/tailwindcss">
+      @theme {
+        --color-clifford: #da373d;
+        --font-theme-font: "Nunito", sans-serif;
+        --color-theme-purple: #92278f;
+        --breakpoint-xs: 300px;
+      }
+    </style>
+  </head>
+  <body class="font-theme-font w-full h-full">
+    <section class="w-full h-full flex">
+      <!-- ============ Side bar ========== -->
+      <aside
+        class="md:w-[20vw] sm:w-[40vw] xs:w-[55vw] xs:shadow-2xl md:shadow-none xs:h-[100lvh] md:h-full fixed overflow-y-auto scroll-bar-none bg-white mob-sidebar transition-all duration-500 ease-in-out md:translate-x-0 z-50 left-0 top-0"
+        id="mobileMenu"
+      >
+        <div
+          class="flex items-center w-full justify-between pr-5 md:mt-[6vw] sm:mt-[8vw] xs:mt-[10vw]"
+        >
+          <div
+            onclick="handleMobileMenuOpen('#mobileMenu')"
+            class="md:hidden xs:block"
+          >
+            <i class="fa-solid fa-xmark sm:text-[4vw] xs:text-[5.5vw]"></i>
+          </div>
+        </div>
+        <nav
+          class="w-full h-full flex flex-col md:gap-[0.5vw] sm:gap-[1.5vw] xs:gap-[2.5vw] md:pl-[2vw] sm:pl-[3vw] xs:pl-[4vw] md:pt-[2vw] sm:pt-[3vw] xs:pt-[4vw]"
+        >
+          <!-- ========== Dashboard Link =========== -->
+          <a
+            href="/"
+            class="w-full flex md:text-[1.1vw] relative sm:text-[2.1vw] xs:text-[3.6vw] items-center gap-2 font-bold md:p-[1vw] sm:p-[2vw] xs:p-[3vw] md:rounded-l-[0.4vw] sm:rounded-l-[0.9vw] xs:rounded-l-[1.5vw]"
+          >
+            <svg
+              class="md:w-[1vw] sm:w-[2vw] xs:w-[3.5vw]"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M8.88889 5.33333V0H16V5.33333H8.88889ZM0 8.88889V0H7.11111V8.88889H0ZM8.88889 16V7.11111H16V16H8.88889ZM0 16V10.6667H7.11111V16H0ZM1.77778 7.11111H5.33333V1.77778H1.77778V7.11111ZM10.6667 14.2222H14.2222V8.88889H10.6667V14.2222ZM10.6667 3.55556H14.2222V1.77778H10.6667V3.55556ZM1.77778 14.2222H5.33333V12.4444H1.77778V14.2222Z"
+                fill="black"
+              />
+            </svg>
+            <p>Dashboard</p>
+          </a>
+          <!-- ========== User Managment Link =========== -->
+          <a
+            href="/user-management.html"
+            class="w-full flex md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw] items-center gap-2 font-bold md:p-[1vw] sm:p-[2vw] xs:p-[3vw] md:rounded-l-[0.4vw] sm:rounded-l-[0.9vw] xs:rounded-l-[1.5vw]"
+          >
+            <svg
+              class="md:w-[1vw] sm:w-[2vw] xs:w-[3.5vw]"
+              viewBox="0 0 17 14"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M9.33333 13V11.9286C9.33333 10.1535 7.73417 8.71444 5.76167 8.71444H4.57167C2.59917 8.71444 1 10.1535 1 11.9286V13M11.2383 8.71444H12.4283C14.4008 8.71444 16 10.1535 16 11.9286V13M11 1.14614C11.377 1.00951 11.7804 0.967857 12.1763 1.02467C12.5721 1.08148 12.949 1.2351 13.2753 1.47265C13.6015 1.71019 13.8676 2.02474 14.0513 2.3899C14.235 2.75507 14.3308 3.16021 14.3308 3.57134C14.3308 3.98247 14.235 4.3876 14.0513 4.75277C13.8676 5.11793 13.6015 5.43248 13.2753 5.67003C12.949 5.90757 12.5721 6.06119 12.1763 6.11801C11.7804 6.17482 11.377 6.13316 11 5.99654M7.66667 3.57177C7.66667 4.25373 7.40327 4.90776 6.93443 5.38998C6.46559 5.87219 5.82971 6.1431 5.16667 6.1431C4.50363 6.1431 3.86774 5.87219 3.3989 5.38998C2.93006 4.90776 2.66667 4.25373 2.66667 3.57177C2.66667 2.8898 2.93006 2.23578 3.3989 1.75356C3.86774 1.27134 4.50363 1.00043 5.16667 1.00043C5.82971 1.00043 6.46559 1.27134 6.93443 1.75356C7.40327 2.23578 7.66667 2.8898 7.66667 3.57177Z"
+                stroke="black"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <p>User Management</p>
+          </a>
+
+          <!-- ========== Constituencies Link =========== -->
+          <a
+            href="/constituencies.html"
+            class="w-full flex md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw] items-center gap-2 font-bold md:p-[1vw] sm:p-[2vw] xs:p-[3vw] md:rounded-l-[0.4vw] sm:rounded-l-[0.9vw] xs:rounded-l-[1.5vw]"
+          >
+            <svg
+              class="md:w-[1vw] sm:w-[2vw] xs:w-[3.5vw]"
+              viewBox="0 0 16 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M15 8.55385C15 12.8777 10.3366 17.3808 8.77064 18.7716C8.62476 18.8844 8.44717 18.9455 8.26465 18.9455C8.08212 18.9455 7.90454 18.8844 7.75866 18.7716C6.19269 17.3808 1.5293 12.8777 1.5293 8.55385C1.5293 6.71647 2.23891 4.95433 3.50204 3.6551C4.76516 2.35588 6.47832 1.62598 8.26465 1.62598C10.051 1.62598 11.7641 2.35588 13.0273 3.6551C14.2904 4.95433 15 6.71647 15 8.55385Z"
+                stroke="black"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M8.26465 11.2478C9.85888 11.2478 11.1513 9.95544 11.1513 8.36121C11.1513 6.76699 9.85888 5.47461 8.26465 5.47461C6.67043 5.47461 5.37805 6.76699 5.37805 8.36121C5.37805 9.95544 6.67043 11.2478 8.26465 11.2478Z"
+                stroke="black"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <p>Constituencies</p>
+          </a>
+
+          <!-- ========== Voter Database Link =========== -->
+          <a
+            href="/voter-database.html"
+            class="w-full flex md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw] items-center gap-2 font-bold md:p-[1vw] sm:p-[2vw] xs:p-[3vw] md:rounded-l-[0.4vw] sm:rounded-l-[0.9vw] xs:rounded-l-[1.5vw]"
+          >
+            <svg
+              class="md:w-[1vw] sm:w-[2vw] xs:w-[3.5vw]"
+              viewBox="0 0 17 17"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M16 4.33333C16 6.175 12.6417 7.66667 8.5 7.66667C4.35833 7.66667 1 6.175 1 4.33333M16 4.33333C16 2.49167 12.6417 1 8.5 1C4.35833 1 1 2.49167 1 4.33333M16 4.33333V8.5M1 4.33333V8.5M16 8.5C16 10.3417 12.6417 11.8333 8.5 11.8333C4.35833 11.8333 1 10.3417 1 8.5M16 8.5V12.6667C16 14.5083 12.6417 16 8.5 16C4.35833 16 1 14.5083 1 12.6667V8.5"
+                stroke="black"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <p>Voter Database</p>
+          </a>
+
+          <!-- ========== Canvassing Campaign  Link =========== -->
+          <a
+            href="/canvassing-campaign.html"
+            class="w-full flex md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw] items-center gap-2 font-bold md:p-[1vw] sm:p-[2vw] xs:p-[3vw] md:rounded-l-[0.4vw] sm:rounded-l-[0.9vw] xs:rounded-l-[1.5vw]"
+          >
+            <svg
+              class="md:w-[1vw] sm:w-[2vw] xs:w-[3.5vw]"
+              viewBox="0 0 19 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M9.65515 7.18785C11.3311 7.18785 12.6897 5.88758 12.6897 4.28362C12.6897 2.67966 11.3311 1.37939 9.65515 1.37939C7.97922 1.37939 6.62061 2.67966 6.62061 4.28362C6.62061 5.88758 7.97922 7.18785 9.65515 7.18785Z"
+                stroke="black"
+                stroke-width="1.3"
+              />
+              <path
+                d="M14.2067 6.46183C15.4637 6.46183 16.4826 5.64864 16.4826 4.64668C16.4826 3.64473 15.4637 2.83154 14.2067 2.83154M5.10305 6.46183C3.846 6.46183 2.82715 5.64864 2.82715 4.64668C2.82715 3.64473 3.846 2.83154 5.10305 2.83154"
+                stroke="black"
+                stroke-width="1.3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M9.65508 15.1747C12.169 15.1747 14.2069 13.8744 14.2069 12.2704C14.2069 10.6665 12.169 9.36621 9.65508 9.36621C7.14119 9.36621 5.10327 10.6665 5.10327 12.2704C5.10327 13.8744 7.14119 15.1747 9.65508 15.1747Z"
+                stroke="black"
+                stroke-width="1.3"
+              />
+              <path
+                d="M15.7241 13.7221C17.0548 13.4425 18 12.7354 18 11.9069C18 11.0785 17.0548 10.3713 15.7241 10.0918M3.58596 13.7221C2.25532 13.4425 1.31006 12.7354 1.31006 11.9069C1.31006 11.0785 2.25532 10.3713 3.58596 10.0918"
+                stroke="black"
+                stroke-width="1.3"
+                stroke-linecap="round"
+              />
+            </svg>
+            <p>Canvassing Campaign</p>
+          </a>
+
+          <!-- ========== Meeting Registry Link =========== -->
+          <a
+            href="/meeting-registry.html"
+            class="w-full flex md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw] items-center gap-2 font-bold md:p-[1vw] sm:p-[2vw] xs:p-[3vw] md:rounded-l-[0.4vw] sm:rounded-l-[0.9vw] xs:rounded-l-[1.5vw]"
+          >
+            <svg
+              class="md:w-[1vw] sm:w-[2vw] xs:w-[3.5vw]"
+              viewBox="0 0 18 15"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M8.84607 14L14.1537 8.92029L12.3845 10.6135L10.6153 12.3068L8.84607 14ZM8.84607 14L1.50973 6.97871C0.686861 6.19118 0.686862 4.87645 1.50973 4.08892L3.92479 1.77757C4.69814 1.03743 5.91714 1.03743 6.69049 1.77757L8.84607 3.84058"
+                stroke="black"
+                stroke-width="1.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M5.75 6.80374L11.0017 1.77757C11.775 1.03743 12.9941 1.03743 13.7674 1.77757L16.1825 4.08892C17.0053 4.87645 17.0053 6.19118 16.1825 6.97871L15.5366 7.59682C14.7633 8.33696 13.5443 8.33696 12.7709 7.59682L11.9982 6.85728C11.2248 6.11714 10.0058 6.11714 9.23249 6.85728L9.04261 7.039C8.40166 7.65243 7.43319 7.77029 6.66382 7.32849L5.75 6.80374ZM5.75 6.80374L8.84612 3.84058"
+                stroke="black"
+                stroke-width="1.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M10.6154 12.3065L9.28845 11.0366"
+                stroke="black"
+                stroke-width="1.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12.3846 10.6137L11.0577 9.34375"
+                stroke="black"
+                stroke-width="1.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <p>Meeting Registry</p>
+          </a>
+
+          <!-- ========== Operation Center Link =========== -->
+          <a
+            href="/operation-center.html"
+            class="w-full flex md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw] items-center gap-2 font-bold md:p-[1vw] sm:p-[2vw] xs:p-[3vw] md:rounded-l-[0.4vw] sm:rounded-l-[0.9vw] xs:rounded-l-[1.5vw]"
+          >
+            <svg
+              class="md:w-[1vw] sm:w-[2vw] xs:w-[3.5vw]"
+              viewBox="0 0 17 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M1 1V13.4444C1 13.857 1.17559 14.2527 1.48816 14.5444C1.80072 14.8361 2.22464 15 2.66667 15H16"
+                stroke="black"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M13.4444 5.66663L9.55553 9.55551L6.44442 6.4444L4.11108 8.77774"
+                stroke="black"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <p>Operation Center</p>
+          </a>
+
+          <!-- ========== Analytics & Reports Link =========== -->
+          <a
+            href="/analytics-reports.html"
+            class="w-full flex md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw] items-center gap-2 font-bold md:p-[1vw] sm:p-[2vw] xs:p-[3vw] md:rounded-l-[0.4vw] sm:rounded-l-[0.9vw] xs:rounded-l-[1.5vw]"
+          >
+            <svg
+              class="md:w-[1vw] sm:w-[2vw] xs:w-[3.5vw]"
+              viewBox="0 0 17 18"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M13.9769 16.4854C14.5135 16.4854 15.0281 16.2722 15.4075 15.8928C15.7869 15.5134 16 14.9988 16 14.4623V3.53772C16 3.00117 15.7869 2.48659 15.4075 2.10719C15.0281 1.72779 14.5135 1.51465 13.9769 1.51465C13.4404 1.51465 12.9258 1.72779 12.5464 2.10719C12.167 2.48659 11.9539 3.00117 11.9539 3.53772V14.4623C11.9539 14.9988 12.167 15.5134 12.5464 15.8928C12.9258 16.2722 13.4404 16.4854 13.9769 16.4854ZM8.51465 16.4854C9.0512 16.4854 9.56577 16.2722 9.94517 15.8928C10.3246 15.5134 10.5377 14.9988 10.5377 14.4623V7.98847C10.5377 7.45191 10.3246 6.93734 9.94517 6.55794C9.56577 6.17854 9.0512 5.9654 8.51465 5.9654C7.97809 5.9654 7.46352 6.17854 7.08412 6.55794C6.70472 6.93734 6.49158 7.45191 6.49158 7.98847V14.4623C6.49158 14.9988 6.70472 15.5134 7.08412 15.8928C7.46352 16.2722 7.97809 16.4854 8.51465 16.4854Z"
+                stroke="black"
+                stroke-width="1.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M3.05236 16.4856C4.16967 16.4856 5.07543 15.5798 5.07543 14.4625C5.07543 13.3452 4.16967 12.4395 3.05236 12.4395C1.93506 12.4395 1.0293 13.3452 1.0293 14.4625C1.0293 15.5798 1.93506 16.4856 3.05236 16.4856Z"
+                stroke="black"
+                stroke-width="1.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <p>Analytics & Reports</p>
+          </a>
+
+          <!-- ========== Communication Center Link =========== -->
+          <a
+            href="/communication-center.html"
+            class="w-full flex md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw] items-center gap-2 font-bold md:p-[1vw] sm:p-[2vw] xs:p-[3vw] md:rounded-l-[0.4vw] sm:rounded-l-[0.9vw] xs:rounded-l-[1.5vw]"
+          >
+            <svg
+              class="md:w-[1vw] sm:w-[2vw] xs:w-[3.5vw]"
+              viewBox="0 0 19 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M13.4705 13.9707H8.94092V10.6765H14.7058V7.38232H18V13.9707H15.9411L14.7058 15.2061L13.4705 13.9707Z"
+                stroke="black"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M1.52905 0.793945H14.7059V10.6766H6.88215L5.23504 12.3237L3.58793 10.6766H1.52905V0.793945Z"
+                stroke="black"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M7.70568 5.73535H8.11745M10.5881 5.73535H10.9999M4.82324 5.73535H5.23502"
+                stroke="black"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+            </svg>
+            <p>Communication Center</p>
+          </a>
+
+          <!-- ========== Audit Logs Link =========== -->
+          <a
+            href="/audit-logs.html"
+            class="w-full active-link flex md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw] items-center gap-2 font-bold md:p-[1vw] sm:p-[2vw] xs:p-[3vw] md:rounded-l-[0.4vw] sm:rounded-l-[0.9vw] xs:rounded-l-[1.5vw]"
+          >
+            <svg
+              class="md:w-[1vw] sm:w-[2vw] xs:w-[3.5vw]"
+              viewBox="0 0 17 13"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M1 6.5H1.00938M1 1H1.00938M1 12H1.00938M4.75 12H6.625M4.75 6.5H6.625M4.75 1H6.625M10.375 1H16M10.375 6.5H16M10.375 12H16"
+                stroke="white"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <p>Audit Logs</p>
+          </a>
+
+          <!-- ========== Settings Link =========== -->
+          <a
+            href="/settings.html"
+            class="w-full flex md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw] items-center gap-2 font-bold md:p-[1vw] sm:p-[2vw] xs:p-[3vw] md:rounded-l-[0.4vw] sm:rounded-l-[0.9vw] xs:rounded-l-[1.5vw]"
+          >
+            <svg
+              class="md:w-[1vw] sm:w-[2vw] xs:w-[3.5vw]"
+              viewBox="0 0 17 17"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M15.611 9.06092C15.4723 8.90583 15.3958 8.70644 15.3958 8.5C15.3958 8.29356 15.4723 8.09417 15.611 7.93908L16.7185 6.71524C16.8405 6.58153 16.9163 6.41328 16.9349 6.23464C16.9536 6.056 16.9141 5.87614 16.8223 5.72088L15.0919 2.78028C15.001 2.62519 14.8625 2.50226 14.6963 2.42901C14.5301 2.35576 14.3445 2.33592 14.1661 2.37233L12.5396 2.69529C12.3326 2.7373 12.1172 2.70344 11.9339 2.6001C11.7506 2.49677 11.6121 2.3311 11.5446 2.13437L11.0169 0.579077C10.9588 0.410272 10.8482 0.263655 10.7007 0.15995C10.5532 0.0562444 10.3763 0.000695882 10.1949 0.00115581H6.73416C6.5455 -0.00851761 6.35879 0.0427376 6.20256 0.147093C6.04633 0.251448 5.92917 0.403167 5.86897 0.579077L5.38447 2.13437C5.31698 2.3311 5.17853 2.49677 4.99523 2.6001C4.81193 2.70344 4.59647 2.7373 4.3895 2.69529L2.71968 2.37233C2.55058 2.34886 2.37819 2.37507 2.22423 2.44767C2.07027 2.52026 1.94162 2.63599 1.85449 2.78028L0.124112 5.72088C0.0299451 5.87441 -0.0123955 6.05326 0.00314371 6.23185C0.0186829 6.41044 0.0913063 6.57964 0.210631 6.71524L1.30942 7.93908C1.44813 8.09417 1.52463 8.29356 1.52463 8.5C1.52463 8.70644 1.44813 8.90583 1.30942 9.06092L0.210631 10.2848C0.0913063 10.4204 0.0186829 10.5896 0.00314371 10.7682C-0.0123955 10.9467 0.0299451 11.1256 0.124112 11.2791L1.85449 14.2197C1.94542 14.3748 2.08387 14.4977 2.2501 14.571C2.41633 14.6442 2.60186 14.6641 2.78025 14.6277L4.4068 14.3047C4.61377 14.2627 4.82924 14.2966 5.01253 14.3999C5.19583 14.5032 5.33429 14.6689 5.40177 14.8656L5.92954 16.4209C5.98974 16.5968 6.1069 16.7486 6.26313 16.8529C6.41935 16.9573 6.60606 17.0085 6.79473 16.9988H10.2555C10.4369 16.9993 10.6138 16.9438 10.7613 16.8401C10.9088 16.7363 11.0194 16.5897 11.0774 16.4209L11.6052 14.8656C11.6727 14.6689 11.8111 14.5032 11.9944 14.3999C12.1777 14.2966 12.3932 14.2627 12.6002 14.3047L14.2267 14.6277C14.4051 14.6641 14.5906 14.6442 14.7569 14.571C14.9231 14.4977 15.0615 14.3748 15.1525 14.2197L16.8828 11.2791C16.9747 11.1239 17.0141 10.944 16.9955 10.7654C16.9768 10.5867 16.9011 10.4185 16.779 10.2848L15.611 9.06092ZM14.3219 10.1998L15.014 10.9647L13.9066 12.8514L12.8857 12.6474C12.2625 12.5223 11.6143 12.6263 11.0641 12.9396C10.5139 13.253 10.0999 13.7538 9.90076 14.3472L9.57199 15.2991H7.3571L7.04563 14.3302C6.84651 13.7369 6.43254 13.236 5.8823 12.9226C5.33206 12.6093 4.68386 12.5053 4.06073 12.6304L3.0398 12.8344L1.91506 10.9562L2.60721 10.1913C3.03284 9.72381 3.26815 9.11866 3.26815 8.4915C3.26815 7.86434 3.03284 7.25919 2.60721 6.79173L1.91506 6.02684L3.0225 4.15709L4.04342 4.36106C4.66655 4.48619 5.31476 4.38221 5.865 4.06887C6.41524 3.75553 6.82921 3.25465 7.02833 2.66129L7.3571 1.70092H9.57199L9.90076 2.66979C10.0999 3.26315 10.5139 3.76403 11.0641 4.07737C11.6143 4.39071 12.2625 4.49468 12.8857 4.36956L13.9066 4.16559L15.014 6.05233L14.3219 6.81723C13.901 7.28361 13.6686 7.88526 13.6686 8.5085C13.6686 9.13173 13.901 9.73339 14.3219 10.1998ZM8.46455 5.10046C7.78007 5.10046 7.11097 5.29984 6.54185 5.67339C5.97273 6.04693 5.52916 6.57787 5.26722 7.19905C5.00528 7.82024 4.93675 8.50377 5.07028 9.16322C5.20382 9.82266 5.53342 10.4284 6.01742 10.9038C6.50141 11.3793 7.11806 11.703 7.78938 11.8342C8.46071 11.9654 9.15655 11.8981 9.78892 11.6408C10.4213 11.3835 10.9618 10.9477 11.3421 10.3887C11.7223 9.82963 11.9253 9.17237 11.9253 8.5C11.9253 7.59839 11.5607 6.7337 10.9117 6.09616C10.2627 5.45863 9.3824 5.10046 8.46455 5.10046ZM8.46455 10.1998C8.12231 10.1998 7.78776 10.1001 7.5032 9.91331C7.21864 9.72653 6.99685 9.46107 6.86588 9.15047C6.73491 8.83988 6.70065 8.49811 6.76741 8.16839C6.83418 7.83867 6.99898 7.5358 7.24098 7.29808C7.48298 7.06037 7.7913 6.89848 8.12696 6.83289C8.46263 6.76731 8.81055 6.80097 9.12673 6.92962C9.44292 7.05827 9.71317 7.27613 9.9033 7.55566C10.0934 7.83519 10.1949 8.16382 10.1949 8.5C10.1949 8.95081 10.0126 9.38315 9.68811 9.70192C9.3636 10.0207 8.92347 10.1998 8.46455 10.1998Z"
+                fill="black"
+              />
+            </svg>
+
+            <p>Settings</p>
+          </a>
+
+          <!-- ========== Privacy Policy Link =========== -->
+          <a
+            href="/privacy-policy.html"
+            class="w-full flex md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw] items-center gap-2 font-bold md:p-[1vw] sm:p-[2vw] xs:p-[3vw] md:rounded-l-[0.4vw] sm:rounded-l-[0.9vw] xs:rounded-l-[1.5vw]"
+          >
+            <svg
+              class="md:w-[1vw] sm:w-[2vw] xs:w-[3.5vw]"
+              viewBox="0 0 15 17"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M7.5 12.7823C7.76562 12.7823 7.98844 12.6996 8.16844 12.5344C8.34844 12.3691 8.43812 12.1648 8.4375 11.9215V8.47848C8.4375 8.2346 8.3475 8.03031 8.1675 7.86562C7.9875 7.70093 7.765 7.6183 7.5 7.61772C7.235 7.61715 7.0125 7.69978 6.8325 7.86562C6.6525 8.03146 6.5625 8.23575 6.5625 8.47848V11.9215C6.5625 12.1654 6.6525 12.37 6.8325 12.5352C7.0125 12.7005 7.235 12.7829 7.5 12.7823ZM7.5 5.8962C7.76562 5.8962 7.98844 5.81357 8.16844 5.6483C8.34844 5.48304 8.43812 5.27875 8.4375 5.03544C8.43687 4.79213 8.34687 4.58785 8.1675 4.42258C7.98812 4.25732 7.76562 4.17468 7.5 4.17468C7.23437 4.17468 7.01187 4.25732 6.8325 4.42258C6.65312 4.58785 6.56312 4.79213 6.5625 5.03544C6.56187 5.27875 6.65187 5.48333 6.8325 5.64916C7.01312 5.815 7.23562 5.89735 7.5 5.8962ZM7.5 17C7.39062 17 7.28906 16.9928 7.19531 16.9785C7.10156 16.9641 7.00781 16.9426 6.91406 16.9139C4.80469 16.2684 3.125 15.0739 1.875 13.3306C0.625 11.5873 0 9.71166 0 7.7038V3.63671C0 3.27806 0.113437 2.95527 0.340312 2.66835C0.567187 2.38143 0.86 2.17342 1.21875 2.0443L6.84375 0.107595C7.0625 0.035865 7.28125 0 7.5 0C7.71875 0 7.9375 0.035865 8.15625 0.107595L13.7812 2.0443C14.1406 2.17342 14.4337 2.38143 14.6606 2.66835C14.8875 2.95527 15.0006 3.27806 15 3.63671V7.7038C15 9.71224 14.375 11.5881 13.125 13.3314C11.875 15.0748 10.1953 16.2689 8.08594 16.9139C7.99219 16.9426 7.89844 16.9641 7.80469 16.9785C7.71094 16.9928 7.60937 17 7.5 17ZM7.5 15.2785C9.125 14.8051 10.4687 13.8582 11.5312 12.438C12.5937 11.0177 13.125 9.43966 13.125 7.7038V3.63671L7.5 1.7L1.875 3.63671V7.7038C1.875 9.43966 2.40625 11.0177 3.46875 12.438C4.53125 13.8582 5.875 14.8051 7.5 15.2785Z"
+                fill="black"
+              />
+            </svg>
+
+            <p>Privacy Policy</p>
+          </a>
+
+          <!-- ========== Terms and Condition Link =========== -->
+          <a
+            href="/terms-condition.html"
+            class="w-full flex md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw] items-center gap-2 font-bold md:p-[1vw] sm:p-[2vw] xs:p-[3vw] md:rounded-l-[0.4vw] sm:rounded-l-[0.9vw] xs:rounded-l-[1.5vw]"
+          >
+            <svg
+              class="md:w-[1vw] sm:w-[2vw] xs:w-[3.5vw]"
+              viewBox="0 0 14 17"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M7 17C6.89792 17 6.80312 16.9928 6.71562 16.9785C6.62812 16.9641 6.54062 16.9426 6.45312 16.9139C4.48437 16.2684 2.91667 15.0742 1.75 13.3314C0.583333 11.5887 0 9.71281 0 7.7038V3.63671C0 3.27806 0.105875 2.95527 0.317625 2.66835C0.529375 2.38143 0.802667 2.17342 1.1375 2.0443L6.3875 0.107595C6.59167 0.035865 6.79583 0 7 0C7.20417 0 7.40833 0.035865 7.6125 0.107595L12.8625 2.0443C13.1979 2.17342 13.4715 2.38143 13.6832 2.66835C13.895 2.95527 14.0006 3.27806 14 3.63671V7.7038C14 9.71224 13.4167 11.5881 12.25 13.3314C11.0833 15.0748 9.51562 16.2689 7.54687 16.9139C7.45937 16.9426 7.37187 16.9641 7.28437 16.9785C7.19687 16.9928 7.10208 17 7 17ZM7 15.2785C8.51667 14.8051 9.77083 13.8582 10.7625 12.438C11.7542 11.0177 12.25 9.43966 12.25 7.7038V3.63671L7 1.7L1.75 3.63671V7.7038C1.75 9.43966 2.24583 11.0177 3.2375 12.438C4.22917 13.8582 5.48333 14.8051 7 15.2785Z"
+                fill="black"
+              />
+            </svg>
+
+            <p>Terms and Condition</p>
+          </a>
+        </nav>
+      </aside>
+
+      <section class="md:w-[80vw] xs:w-full md:ml-auto bg-gray-100 h-full">
+        <!-- Header of home page -->
+        <header
+          class="w-full md:py-[1vw] sm:py-[1.5vw] xs:py-[2vw] md:px-[1.5vw] sm:px-[2.5vw] xs:px-[3.5vw] bg-white flex items-center fixed left-0 top-0 z-50 justify-between"
+        >
+          <div class="flex items-center md:gap-[2vw] sm:gap-[3vw] xs:gap-[4vw]">
+            <div
+              class="flex md:w-[20vw] items-center md:gap-[1.2vw] sm:gap-[2.2vw] xs:gap-[3.2vw] md:p-[1vw] sm:p-[2vw] xs:p-[3vw]"
+            >
+              <img
+                src="./Images/logo.png"
+                class="md:w-[3.5vw] sm:w-[5.5vw] xs:w-[7.5vw]"
+                alt=""
+              />
+              <p
+                class="font-bold text-theme-purple md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw]"
+              >
+                FAAB
+              </p>
+            </div>
+            <!-- This is only for desktop device -->
+            <div
+              class="min-w-[35vw] md:flex xs:hidden items-center md:gap-[1.5vw] sm:gap-[2.5vw] xs:gap-[3.5vw] md:text-[1.1vw] sm:text-[2.2vw] xs:text-[3.6vw]"
+            >
+              <div class="w-full relative">
+                <input
+                  type="search"
+                  class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:pl-[3vw] sm:pl-[5vw] xs:pl-[7vw] border-gray-400 transition-all duration-300 ring-blue-300 focus:ring-3 outline-none md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw] w-full border"
+                  placeholder="Search"
+                />
+                <i
+                  class="fa-solid fa-magnifying-glass absolute top-1/2 left-3 text-gray-500 -translate-y-1/2"
+                ></i>
+              </div>
+              <!-- ============= Filter Selector ========= -->
+              <div class="relative min-w-fit">
+                <div
+                  onclick="handleSelectOpen('#filter-option')"
+                  class="md:px-[1.5vw] sm:px-[2.5vw] cursor-pointer select-none transition-all duration-300 hover:bg-gray-100 xs:px-[3.5vw] md:py-[0.5vw] sm:py-[1.5vw] xs:py-[2.5vw] border border-gray-400 flex items-center md:gap-[1.5vw] sm:gap-[2.5vw] xs:gap-[3.5vw] md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw]"
+                >
+                  <span id="filter-show">Filter</span>
+                  <i class="fa-solid fa-angle-down"></i>
+                </div>
+                <div
+                  id="filter-option"
+                  class="absolute min-w-[15vw] z-50 shadow-lg w-full hidden md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw] left-0 top-full md:py-[1.5vw] sm:py-[2.5vw] xs:py-[3.5vw] bg-gray-50"
+                >
+                  <ul class="w-full flex flex-col">
+                    <li
+                      onclick="handleSelect('#filter-show','User management')"
+                      class="md:py-[0.5vw] sm:py-[1.5vw] xs:py-[2.5vw] transition-all md:px-[1.5vw] sm:px-[2.5vw] xs:px-[3.5vw] duration-300 hover:bg-gray-300 cursor-pointer"
+                    >
+                      User management
+                    </li>
+                    <li
+                      onclick="handleSelect('#filter-show','User management')"
+                      class="md:py-[0.5vw] sm:py-[1.5vw] xs:py-[2.5vw] transition-all md:px-[1.5vw] sm:px-[2.5vw] xs:px-[3.5vw] duration-300 hover:bg-gray-300 cursor-pointer"
+                    >
+                      User management
+                    </li>
+                    <li
+                      onclick="handleSelect('#filter-show','User management')"
+                      class="md:py-[0.5vw] sm:py-[1.5vw] xs:py-[2.5vw] transition-all md:px-[1.5vw] sm:px-[2.5vw] xs:px-[3.5vw] duration-300 hover:bg-gray-300 cursor-pointer"
+                    >
+                      User management
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- This will only show mobile view -->
+          <div
+            onclick="handleMobileMenuOpen('#mobileMenu')"
+            class="sm:text-[3.5vw] xs:text-[4.5vw] md:hidden xs:block"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <img
+              src="./Images/home/6fbb9ce5ded817fc5ef8dce4561c79155a767dfa.jpg"
+              alt=""
+              class="md:w-[3vw] sm:w-[5vw] xs:w-[7vw] md:h-[3vw] sm:h-[5vw] xs:h-[7vw] border-2 object-cover rounded-full"
+            />
+            <div
+              class="flex items-center md:gap-[1.5vw] sm:gap-[2.5vw] xs:gap-[3.5vw] md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw] font-bold"
+            >
+              <h4>Anna Watson</h4>
+              <i class="fa-solid fa-angle-down"></i>
+            </div>
+          </div>
+        </header>
+
+        <!-- Main Content here ==> -->
+
+        <main
+          class="md:mt-[7vw] sm:mt-[8vw] xs:mt-[10vw] w-full h-full md:px-[2.5vw] sm:px-[3.5vw] xs:px-[4.5vw]"
+        >
+          <h1 class="md:text-[1.6vw] sm:text-[2.6vw] xs:text-[4.1vw] font-bold">
+            Audit Logs
+          </h1>
+
+          <div
+            class="w-full md:py-[1.5vw] sm:py-[2.5vw] xs:py-[3.5wv] flex items-center justify-between"
+          >
+            <div
+              class="min-w-[50vw] md:flex xs:hidden items-center md:gap-[1.5vw] sm:gap-[2.5vw] xs:gap-[3.5vw] md:text-[1.1vw] sm:text-[2.2vw] xs:text-[3.6vw]"
+            >
+              <div class="w-full relative bg-white">
+                <input
+                  type="search"
+                  class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:pl-[3vw] sm:pl-[5vw] xs:pl-[7vw] border-gray-400 transition-all duration-300 ring-blue-300 focus:ring-3 outline-none md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw] w-full border"
+                  placeholder="Search by Constituency Name or Rigion"
+                />
+                <i
+                  class="fa-solid fa-magnifying-glass absolute top-1/2 left-3 text-gray-500 -translate-y-1/2"
+                ></i>
+              </div>
+
+              <!-- ============= Filter Selector ========= -->
+              <div class="relative min-w-fit bg-white">
+                <div
+                  onclick="handleSelectOpen('#filter-option2')"
+                  class="md:px-[1.5vw] sm:px-[2.5vw] cursor-pointer select-none transition-all duration-300 hover:bg-gray-100 xs:px-[3.5vw] md:py-[0.5vw] sm:py-[1.5vw] xs:py-[2.5vw] border border-gray-400 flex items-center md:gap-[1.5vw] sm:gap-[2.5vw] xs:gap-[3.5vw] md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw]"
+                >
+                  <span id="filter-show2">Data Range</span>
+                  <i class="fa-solid fa-angle-down"></i>
+                </div>
+                <div
+                  id="filter-option2"
+                  class="absolute min-w-[15vw] z-50 shadow-lg w-full hidden md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw] left-0 top-full md:py-[1.5vw] sm:py-[2.5vw] xs:py-[3.5vw] bg-gray-50"
+                >
+                  <ul class="w-full flex flex-col">
+                    <li
+                      onclick="handleSelect('#filter-show2','User management')"
+                      class="md:py-[0.5vw] sm:py-[1.5vw] xs:py-[2.5vw] transition-all md:px-[1.5vw] sm:px-[2.5vw] xs:px-[3.5vw] duration-300 hover:bg-gray-300 cursor-pointer"
+                    >
+                      User management
+                    </li>
+                    <li
+                      onclick="handleSelect('#filter-show2','User management')"
+                      class="md:py-[0.5vw] sm:py-[1.5vw] xs:py-[2.5vw] transition-all md:px-[1.5vw] sm:px-[2.5vw] xs:px-[3.5vw] duration-300 hover:bg-gray-300 cursor-pointer"
+                    >
+                      User management
+                    </li>
+                    <li
+                      onclick="handleSelect('#filter-show2','User management')"
+                      class="md:py-[0.5vw] sm:py-[1.5vw] xs:py-[2.5vw] transition-all md:px-[1.5vw] sm:px-[2.5vw] xs:px-[3.5vw] duration-300 hover:bg-gray-300 cursor-pointer"
+                    >
+                      User management
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="relative min-w-fit bg-white">
+                <div
+                  onclick="handleSelectOpen('#User')"
+                  class="md:px-[1.5vw] sm:px-[2.5vw] cursor-pointer select-none transition-all duration-300 hover:bg-gray-100 xs:px-[3.5vw] md:py-[0.5vw] sm:py-[1.5vw] xs:py-[2.5vw] border border-gray-400 flex items-center md:gap-[1.5vw] sm:gap-[2.5vw] xs:gap-[3.5vw] md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw]"
+                >
+                  <span id="user-show">User</span>
+                  <i class="fa-solid fa-angle-down"></i>
+                </div>
+                <div
+                  id="User"
+                  class="absolute min-w-[15vw] z-50 shadow-lg w-full hidden md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw] left-0 top-full md:py-[1.5vw] sm:py-[2.5vw] xs:py-[3.5vw] bg-gray-50"
+                >
+                  <ul class="w-full flex flex-col">
+                    <li
+                      onclick="handleSelect('#user-show','User management')"
+                      class="md:py-[0.5vw] sm:py-[1.5vw] xs:py-[2.5vw] transition-all md:px-[1.5vw] sm:px-[2.5vw] xs:px-[3.5vw] duration-300 hover:bg-gray-300 cursor-pointer"
+                    >
+                      User management
+                    </li>
+                    <li
+                      onclick="handleSelect('#user-show','User management')"
+                      class="md:py-[0.5vw] sm:py-[1.5vw] xs:py-[2.5vw] transition-all md:px-[1.5vw] sm:px-[2.5vw] xs:px-[3.5vw] duration-300 hover:bg-gray-300 cursor-pointer"
+                    >
+                      User management
+                    </li>
+                    <li
+                      onclick="handleSelect('#user-show','User management')"
+                      class="md:py-[0.5vw] sm:py-[1.5vw] xs:py-[2.5vw] transition-all md:px-[1.5vw] sm:px-[2.5vw] xs:px-[3.5vw] duration-300 hover:bg-gray-300 cursor-pointer"
+                    >
+                      User management
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <a
+              href="#"
+              class="md:py-[0.5vw] sm:py-[1.5vw] xs:py-[2.5vw] bg-theme-purple md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw] text-white md:text-[1.1vw] sm:text-[2.1vw] xs:text-[3.6vw] md:px-[1.5vw] sm:px-[2.5vw] xs:px-[3.5vw]"
+            >
+              Export
+            </a>
+          </div>
+
+          <!-- Users Data Table here -->
+          <div
+            class="w-full md:overflow-hidden xs:overflow-y-auto md:py-[1vw] sm:py-[2vw] xs:py-[3vw]"
+          >
+            <table
+              class="w-full md:text-[1.2vw] sm:text-[2.2vw] xs:text-[3.6vw]"
+            >
+              <thead class="bg-theme-purple text-white">
+                <th
+                  class="md:py-[1vw] sm:py-[1.5vw] xs:py-[2vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal md:rounded-l-[1vw] sm:rounded-l-[1.5vw] xs:rounded-l-[2vw]"
+                >
+                  Timestamp
+                </th>
+                <th
+                  class="md:py-[1vw] sm:py-[1.5vw] xs:py-[2vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                >
+                  Timestamp
+                </th>
+                <th
+                  class="md:py-[1vw] sm:py-[1.5vw] xs:py-[2vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                >
+                  Affected Entity
+                </th>
+                <th
+                  class="md:py-[1vw] sm:py-[1.5vw] xs:py-[2vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal md:rounded-r-[1vw] sm:rounded-r-[1.5vw] xs:rounded-r-[2vw]"
+                >
+                  Action Performed
+                </th>
+              </thead>
+              <tbody class="py-[10vw] text-center">
+                <tr class="bg-white border-b border-gray-300">
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    2025-05-07 11:32 AM
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    John Admin
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    Edited Campaign #102
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    Campaign: "Youth Rally"
+                  </td>
+                </tr>
+                <tr class="bg-white border-b border-gray-300">
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    2025-05-07 11:32 AM
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    John Admin
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    Edited Campaign #102
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    Campaign: "Youth Rally"
+                  </td>
+                </tr>
+                <tr class="bg-white border-b border-gray-300">
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    2025-05-07 11:32 AM
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    John Admin
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    Edited Campaign #102
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    Campaign: "Youth Rally"
+                  </td>
+                </tr>
+                <tr class="bg-white border-b border-gray-300">
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    2025-05-07 11:32 AM
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    John Admin
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    Edited Campaign #102
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    Campaign: "Youth Rally"
+                  </td>
+                </tr>
+                <tr class="bg-white border-b border-gray-300">
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    2025-05-07 11:32 AM
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    John Admin
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    Edited Campaign #102
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    Campaign: "Youth Rally"
+                  </td>
+                </tr>
+                <tr class="bg-white border-b border-gray-300">
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    2025-05-07 11:32 AM
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    John Admin
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    Edited Campaign #102
+                  </td>
+                  <td
+                    class="md:py-[0.5vw] sm:py-[1vw] xs:py-[1.5vw] md:px-[1vw] sm:px-[2vw] xs:px-[3vw] xs:whitespace-nowrap md:whitespace-normal"
+                  >
+                    Campaign: "Youth Rally"
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div
+            class="w-full flex items-center bg-white md:my-[1vw] sm:my-[2vw] xs:my-[3vw] px-3 md:text-[1vw] sm:text-[2vw] xs:text-[3.5vw] justify-between md:py-[1vw] sm:py-[1.5vw] xs:py-[2vw] border border-gray-400 md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw]"
+          >
+            <h4>Showing 1 of 50</h4>
+            <div
+              class="flex items-center md:gap-[0.5vw] sm:gap-[1vw] xs:gap-[2vw]"
+            >
+              <!-- Left move -->
+              <div
+                class="md:w-[2vw] sm:w-[4vw] xs:w-[6vw] md:h-[2vw] sm:h-[4vw] xs:h-[6vw] flex items-center justify-center mx-auto hover:bg-theme-purple/80 text-white cursor-pointer bg-theme-purple md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw]"
+              >
+                <i class="fa-solid fa-angle-left"></i>
+              </div>
+
+              <div
+                class="md:w-[2vw] sm:w-[4vw] xs:w-[6vw] md:h-[2vw] sm:h-[4vw] xs:h-[6vw] flex items-center justify-center mx-auto hover:bg-gray-100 cursor-pointer bg-white border border-gray-300 md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw]"
+              >
+                1
+              </div>
+              <div
+                class="md:w-[2vw] sm:w-[4vw] xs:w-[6vw] md:h-[2vw] sm:h-[4vw] xs:h-[6vw] flex items-center justify-center mx-auto hover:bg-gray-100 cursor-pointer bg-white border border-gray-300 md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw]"
+              >
+                2
+              </div>
+              <div
+                class="md:w-[2vw] sm:w-[4vw] xs:w-[6vw] md:h-[2vw] sm:h-[4vw] xs:h-[6vw] flex items-center justify-center mx-auto hover:bg-gray-100 cursor-pointer bg-white border border-gray-300 md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw]"
+              >
+                3
+              </div>
+              <div
+                class="md:w-[2vw] sm:w-[4vw] xs:w-[6vw] md:h-[2vw] sm:h-[4vw] xs:h-[6vw] flex items-center justify-center mx-auto hover:bg-gray-100 cursor-pointer bg-white border border-gray-300 md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw]"
+              >
+                4
+              </div>
+              <span
+                class="md:text-[1.5vw] sm:text-[2.5vw] xs:text-[4vw] text-gray-500"
+                >...</span
+              >
+              <div
+                class="md:w-[2vw] sm:w-[4vw] xs:w-[6vw] md:h-[2vw] sm:h-[4vw] xs:h-[6vw] flex items-center justify-center mx-auto hover:bg-gray-100 cursor-pointer bg-white border border-gray-300 md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw]"
+              >
+                50
+              </div>
+              <!-- Right Move -->
+              <div
+                class="md:w-[2vw] sm:w-[4vw] xs:w-[6vw] md:h-[2vw] sm:h-[4vw] xs:h-[6vw] flex items-center justify-center mx-auto hover:bg-theme-purple/80 text-white cursor-pointer bg-theme-purple md:rounded-[0.5vw] sm:rounded-[1vw] xs:rounded-[1.5vw]"
+              >
+                <i class="fa-solid fa-angle-right"></i>
+              </div>
+            </div>
+          </div>
+        </main>
+      </section>
+    </section>
+  </body>
+  <script src="./Static/JS/script.js"></script>
+</html>
